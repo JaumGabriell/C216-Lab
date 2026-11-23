@@ -5,7 +5,7 @@ if TYPE_CHECKING:
 import enum
 from datetime import date, datetime, time
 
-from sqlalchemy import Date, DateTime, ForeignKey, Integer, String, Time, func
+from sqlalchemy import Date, DateTime, ForeignKey, Integer, String, Time, text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from database.session import Base
@@ -32,7 +32,9 @@ class Reservation(Base):
         String(20), default=ReservationStatus.CONFIRMED.value, nullable=False
     )
     created_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), server_default=func.now(), nullable=False
+        DateTime(timezone=True),
+        server_default=text("CURRENT_TIMESTAMP"),
+        nullable=False,
     )
 
     space: Mapped["Space"] = relationship(back_populates="reservations")

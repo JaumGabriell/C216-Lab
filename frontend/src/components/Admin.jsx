@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import Icon from './Icon'
-import { listSpaces, createSpace, updateSpace } from '../services/space'
+import { listSpaces, createSpace, updateSpace, deleteSpace } from '../services/space'
 import { listReservations, cancelReservation } from '../services/reservation'
 import { logout } from '../services/user'
 
@@ -65,6 +65,18 @@ export default function Admin({ session }) {
     } catch (error) {
       setNotice(error.message)
     }
+
+  }
+
+  async function handleDelete(space) {
+    if (!window.confirm(`Excluir o espaço "${space.name}"?`)) return
+    try {
+      await deleteSpace(space.id)
+      setNotice('Espaço excluído com sucesso.')
+      await loadData()
+    } catch (error) {
+      setNotice(error.message)
+    }
   }
 
   return (
@@ -99,7 +111,7 @@ export default function Admin({ session }) {
                 <article><div className="stat-icon blue"><Icon name="clock"/></div><div><span>Reservas hoje</span><strong>{reservations.filter((item) => item.status === 'confirmed' && item.reservation_date === today()).length}</strong></div></article>
               </section>
             </>}
-            {(view === 'overview' || view === 'spaces') && <SpaceSection spaces={filteredSpaces} onToggle={toggleSpace}/>}
+            {(view === 'overview' || view === 'spaces') && <SpaceSection spaces={filteredSpaces} onToggle={toggleSpace} onDelete={handleDelete}/>}
             {(view === 'overview' || view === 'reservations') && <ReservationSection reservations={filteredReservations} spaces={spaces} onCancel={handleCancel}/>}
           </>}
         </div>
@@ -109,7 +121,7 @@ export default function Admin({ session }) {
   )
 }
 
-function SpaceSection({ spaces, onToggle }) {
+function SpaceSection({ spaces, onToggle, onDelete }) {
   return <section className="section">
     <div className="section-heading"><div><span className="eyebrow">Infraestrutura</span><h2>Espaços disponíveis</h2></div></div>
     {spaces.length ? <div className="space-grid">{spaces.map((space) =>
@@ -117,7 +129,10 @@ function SpaceSection({ spaces, onToggle }) {
         <div className="space-art"><div className="room-lines"><span/><span/><span/></div><div className="status-dot" data-active={space.is_active}>{space.is_active ? 'Disponível' : 'Inativo'}</div></div>
         <div className="space-body"><h3>{space.name}</h3><p>{space.description || 'Espaço preparado para reuniões e atividades.'}</p>
           <div className="space-meta"><span><Icon name="pin" size={16}/>{space.location}</span><span><Icon name="users" size={16}/>{space.capacity} pessoas</span></div>
-          <button className="secondary" onClick={() => onToggle(space)}>{space.is_active ? 'Desativar espaço' : 'Ativar espaço'}</button>
+          <div className="space-actions">
+            <button className="secondary" onClick={() => onToggle(space)}>{space.is_active ? 'Desativar espaço' : 'Ativar espaço'}</button>
+            <button className="cancel-button" onClick={() => onDelete(space)}>Excluir espaço</button>
+          </div>
         </div>
       </article>
     )}</div> : <div className="empty"><Icon name="door" size={28}/><h3>Nenhum espaço encontrado</h3></div>}
