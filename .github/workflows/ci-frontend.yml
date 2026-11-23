@@ -19,6 +19,15 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Instalar Poetry
+        run: python -m pip install --upgrade pip poetry
+      - name: Instalar dependências do backend
+        run: |
+          cd ../backend
+          poetry install --no-interaction --no-root
       - uses: actions/setup-node@v4
         with:
           node-version: 22
