@@ -73,3 +73,5 @@ Os workflows em `.github/workflows` executam testes, lint, formatação, build e
 deve permanecer na branch `projeto-final`, com um Pull Request aberto para `main` e os Checks
 aprovados.
 
+Link do vídeo: https://youtu.be/14QJAAUuZl0
+
