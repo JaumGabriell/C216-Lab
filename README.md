@@ -52,6 +52,7 @@ frontend/
 ## Comandos
 
 ```bash
+make help            # lista todos os comandos
 make test            # testes backend
 make test-front      # Vitest, Testing Library e Playwright
 make lint            # Ruff
@@ -72,4 +73,3 @@ Os workflows em `.github/workflows` executam testes, lint, formatação, build e
 deve permanecer na branch `projeto-final`, com um Pull Request aberto para `main` e os Checks
 aprovados.
 
-Vídeo demonstrativo: **a publicar**.
